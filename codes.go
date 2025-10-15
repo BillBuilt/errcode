@@ -231,7 +231,7 @@ type ForbiddenErr struct{ CodedError }
 
 // NewForbiddenErr creates a [ForbiddenErr] from an error.
 // If the error is already a descendant of [ForbiddenCode] it will use that code.
-// Otherwise it will use [ForbiddenCode] which gives HTTP 401.
+// Otherwise it will use [ForbiddenCode] which gives HTTP 403.
 func NewForbiddenErr(err error) ForbiddenErr {
 	return ForbiddenErr{NewCodedError(err, ForbiddenCode)}
 }
